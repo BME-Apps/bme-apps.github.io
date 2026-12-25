@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Soft Landing — BME Apps</title>
+<link rel="stylesheet" href="../../style.css">
+<style>
+#code { font: 600 20px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; direction: ltr; user-select: all; -webkit-user-select: all; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.button { font: inherit; font-weight: 600; padding: 12px 20px; border-radius: 12px; border: 1px solid var(--accent); color: var(--accent); background: none; text-decoration: none; cursor: pointer; }
+.button.main { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../">BME Apps</a>
+  <nav class="pages"><a href="../">Soft Landing</a></nav>
+</header>
+<main>
+<h1 id="title">Soft Landing: class code</h1>
+<div id="withCode" hidden>
+  <p id="lead"></p>
+  <div class="summary" id="code"></div>
+  <div class="actions">
+    <a class="button main" id="open" href="#"></a>
+    <button class="button" id="copy" type="button"></button>
+  </div>
+  <p id="missing"></p>
+</div>
+<p id="noCode">This link carries no class code. Ask your teacher for the code and enter it in the app: “Class mode” → “Join with code”.</p>
+<p><a class="button" id="store" href="https://apps.apple.com/app/id6845590669">Soft Landing on the App Store</a></p>
+<p class="meta" id="note">The code stays in your browser; it is not sent to this site.</p>
+</main>
+<footer>© 2026 BME Apps · <a href="mailto:bme.support.univ@gmail.com">bme.support.univ@gmail.com</a></footer>
+<script>
+"use strict";
+const TEXTS = {
+  "en": {"title": "Soft Landing: class code", "lead": "Your teacher has sent you a game. Open it in the app:", "open": "Open in Soft Landing", "copy": "Copy the code", "copied": "Copied", "missing": "If nothing opens, install or update Soft Landing (version 1.2 or later) and come back to this link. You can also paste the code in the app yourself: “Class mode” → “Join with code”.", "noCode": "This link carries no class code. Ask your teacher for the code and enter it in the app: “Class mode” → “Join with code”.", "store": "Soft Landing on the App Store", "note": "The code stays in your browser; it is not sent to this site."},
+  "tr": {"title": "Yumuşak İniş: sınıf kodu", "lead": "Öğretmenin sana bir oyun gönderdi. Uygulamada aç:", "open": "Yumuşak İniş'te aç", "copy": "Kodu kopyala", "copied": "Kopyalandı", "missing": "Bir şey açılmazsa Yumuşak İniş'i yükle ya da güncelle (1.2 veya sonrası) ve bu bağlantıya geri dön. Kodu uygulamaya kendin de yapıştırabilirsin: \"Sınıf modu\" → \"Kodla katıl\".", "noCode": "Bu bağlantıda sınıf kodu yok. Kodu öğretmeninden iste ve uygulamada gir: \"Sınıf modu\" → \"Kodla katıl\".", "store": "App Store'da Yumuşak İniş", "note": "Kod tarayıcında kalır, bu siteye gönderilmez."},
+  "es": {"title": "Soft Landing: código de aula", "lead": "Tu docente te ha enviado una partida. Ábrela en la app:", "open": "Abrir en Soft Landing", "copy": "Copiar el código", "copied": "Copiado", "missing": "Si no se abre nada, instala o actualiza Soft Landing (versión 1.2 o posterior) y vuelve a este enlace. También puedes pegar el código en la app: «Modo aula» → «Unirse con código».", "noCode": "Este enlace no contiene ningún código de aula. Pídeselo a tu docente e introdúcelo en la app: «Modo aula» → «Unirse con código».", "store": "Soft Landing en el App Store", "note": "El código se queda en tu navegador; no se envía a este sitio."},
+  "fr": {"title": "Soft Landing : code de classe", "lead": "Votre professeur vous a envoyé une partie. Ouvrez-la dans l’app :", "open": "Ouvrir dans Soft Landing", "copy": "Copier le code", "copied": "Copié", "missing": "Si rien ne s’ouvre, installez ou mettez à jour Soft Landing (version 1.2 ou ultérieure), puis revenez à ce lien. Vous pouvez aussi coller le code dans l’app : « Mode classe » → « Rejoindre avec un code ».", "noCode": "Ce lien ne contient pas de code de classe. Demandez-le à votre professeur et saisissez-le dans l’app : « Mode classe » → « Rejoindre avec un code ».", "store": "Soft Landing sur l’App Store", "note": "Le code reste dans votre navigateur ; il n’est pas envoyé à ce site."},
+  "de": {"title": "Soft Landing: Klassencode", "lead": "Deine Lehrkraft hat dir ein Spiel geschickt. Öffne es in der App:", "open": "In Soft Landing öffnen", "copy": "Code kopieren", "copied": "Kopiert", "missing": "Falls sich nichts öffnet, installiere oder aktualisiere Soft Landing (Version 1.2 oder neuer) und kehre zu diesem Link zurück. Du kannst den Code auch selbst in der App einfügen: „Klassenmodus“ → „Mit Code beitreten“.", "noCode": "Dieser Link enthält keinen Klassencode. Frag deine Lehrkraft danach und gib ihn in der App ein: „Klassenmodus“ → „Mit Code beitreten“.", "store": "Soft Landing im App Store", "note": "Der Code bleibt in deinem Browser; er wird nicht an diese Website gesendet."},
+  "pt": {"title": "Soft Landing: código da sala", "lead": "Seu professor enviou um jogo para você. Abra no app:", "open": "Abrir no Soft Landing", "copy": "Copiar o código", "copied": "Copiado", "missing": "Se nada abrir, instale ou atualize o Soft Landing (versão 1.2 ou posterior) e volte a este link. Você também pode colar o código no app: “Modo sala de aula” → “Entrar com código”.", "noCode": "Este link não contém um código da sala. Peça o código ao seu professor e digite-o no app: “Modo sala de aula” → “Entrar com código”.", "store": "Soft Landing na App Store", "note": "O código fica no seu navegador; ele não é enviado a este site."},
+  "ru": {"title": "Soft Landing: код класса", "lead": "Преподаватель отправил вам игру. Откройте её в приложении:", "open": "Открыть в Soft Landing", "copy": "Скопировать код", "copied": "Скопировано", "missing": "Если ничего не открылось, установите или обновите Soft Landing (версия 1.2 или новее) и вернитесь к этой ссылке. Код можно вставить в приложение и вручную: «Режим класса» → «Войти по коду».", "noCode": "В этой ссылке нет кода класса. Попросите код у преподавателя и введите его в приложении: «Режим класса» → «Войти по коду».", "store": "Soft Landing в App Store", "note": "Код остаётся в вашем браузере и не отправляется на этот сайт."},
+  "ar": {"title": "Soft Landing: رمز الصف", "lead": "أرسل إليك معلمك لعبة. افتحها في التطبيق:", "open": "افتح في Soft Landing", "copy": "انسخ الرمز", "copied": "تم النسخ", "missing": "إذا لم يُفتح شيء، فثبّت Soft Landing أو حدّثه (الإصدار 1.2 أو أحدث) ثم عد إلى هذا الرابط. ويمكنك أيضًا لصق الرمز في التطبيق بنفسك: «وضع الصف» ← «انضم بالرمز».", "noCode": "لا يحتوي هذا الرابط على رمز صف. اطلب الرمز من معلمك وأدخله في التطبيق: «وضع الصف» ← «انضم بالرمز».", "store": "Soft Landing على App Store", "note": "يبقى الرمز في متصفحك ولا يُرسل إلى هذا الموقع."},
+  "zh": {"title": "Soft Landing：课堂代码", "lead": "老师给你发来了一局游戏。请在 App 中打开：", "open": "在 Soft Landing 中打开", "copy": "拷贝代码", "copied": "已拷贝", "missing": "如果没有反应，请安装或更新 Soft Landing（1.2 或更高版本），然后重新打开此链接。你也可以自己在 App 中粘贴代码：“课堂模式”→“输入代码加入”。", "noCode": "此链接不含课堂代码。请向老师索取代码，并在 App 中输入：“课堂模式”→“输入代码加入”。", "store": "App Store 上的 Soft Landing", "note": "代码只保留在你的浏览器中，不会发送到本网站。"},
+  "ja": {"title": "Soft Landing:クラスコード", "lead": "先生からゲームが届いています。アプリで開いてください。", "open": "Soft Landingで開く", "copy": "コードをコピー", "copied": "コピーしました", "missing": "何も開かない場合は、Soft Landing(バージョン1.2以降)をインストールまたはアップデートしてから、このリンクをもう一度開いてください。アプリに自分でコードを貼り付けることもできます:「クラスモード」→「コードで参加」", "noCode": "このリンクにはクラスコードが含まれていません。先生にコードを確認し、アプリで入力してください:「クラスモード」→「コードで参加」", "store": "App StoreのSoft Landing", "note": "コードはブラウザ内にとどまり、このサイトには送信されません。"}
+};
+const wanted = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])
+  .map(tag => tag.toLowerCase().split("-")[0]);
+const language = wanted.find(tag => Object.hasOwn(TEXTS, tag)) || "en";
+const text = TEXTS[language];
+document.documentElement.lang = { pt: "pt-BR", zh: "zh-Hans" }[language] || language;
+document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+document.title = text.title;
+const element = id => document.getElementById(id);
+for (const id of ["title", "lead", "open", "copy", "missing", "noCode", "store", "note"]) element(id).textContent = text[id];
+
+function show() {
+  // Only what a code is made of gets onto the page and into the link.
+  let raw = "";
+  try { raw = decodeURIComponent(location.hash.slice(1)); } catch { raw = ""; }
+  const codes = raw.slice(0, 1000).split(/[^0-9A-Za-z-]+/).filter(Boolean);
+  element("withCode").hidden = codes.length === 0;
+  element("noCode").hidden = codes.length > 0;
+  element("code").textContent = codes.join("\n");
+  element("open").href = "bme-softlanding://join/" + codes.join("+");
+}
+addEventListener("hashchange", show);
+show();
+element("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(element("code").textContent);
+    element("copy").textContent = text.copied;
+  } catch {
+    getSelection().selectAllChildren(element("code"));
+  }
+});
+</script>
+</body>
+</html>
